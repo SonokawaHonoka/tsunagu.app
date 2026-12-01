@@ -80,25 +80,24 @@
                         共に未来へ。
                     </p>
                 </div>
-
                 <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                <p class="leading-relaxed tracking-wide">
-                    本アーカイブはデモ版です。<br>
-                    位置情報を使用することがあります。</div>
-                <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
+                    <p class="leading-relaxed tracking-wide">
+                        本アーカイブはデモ版です。<br>
+                        位置情報を使用することがあります。</div>
+                    <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
+                <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
+                    <p class="leading-relaxed tracking-wide">
+                        設計・運用：園川 葡乃果<br>
+                        同志社大学 文化情報学部<br>
+                        cgjk0242[at]mail4.doshisha.ac.jp
+                    </p>
+                </div>
             <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                <p class="leading-relaxed tracking-wide">
-                    設計・運用：園川 葡乃果<br>
-                    同志社大学 文化情報学部<br>
-                    cgjk0242[at]mail4.doshisha.ac.jp
-                </p>
-            </div>
-        <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                <p class="leading-relaxed tracking-wide">
-                    共同研究者：沼野 蒼祇， 堀 華乃音， 弓手 大智， 大井 将生<br>
-                    同志社大学 文化情報学部・文化情報学研究科<br>
-                </p>
-            </div>
+                    <p class="leading-relaxed tracking-wide">
+                        共同研究者：沼野 蒼祇， 堀 華乃音， 弓手 大智， 大井 将生<br>
+                        同志社大学 文化情報学部・文化情報学研究科<br>
+                    </p>
+                </div>
             
             </div>
             
@@ -107,7 +106,7 @@
                     <span>SCROLL DOWN TO ENTER</span>
                     <i class="fa-solid fa-chevron-down mt-2"></i>
                 </div>
-                <button onclick="enterApp()" class="px-10 py-3 bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-full text-xs tracking-[0.3em] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 opacity-90 hover:opacity-100 cursor-pointer">
+                <button type="button" onclick="enterApp()" class="px-10 py-3 bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-full text-xs tracking-[0.3em] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 opacity-90 hover:opacity-100 cursor-pointer">
                     アプリケーションを起動
                 </button>
             </div>
@@ -120,7 +119,7 @@
         
         <!-- ヘッダー兼各種切り替えバー -->
         <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-2 z-30 shrink-0">
-            <div class="flex space-x-2 bg-slate-100 p-1 rounded-xl">
+            <div class="flex flex-wrap gap-1.5 sm:space-x-2 bg-slate-100 p-1 rounded-xl">
                 <button id="main-tab-1-btn" onclick="switchMainTab(1)" class="px-3 sm:px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-xs transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer">
                     <i class="fa-solid fa-map-location-dot"></i>
                     <span>① 地図・タイムライン</span>
@@ -128,6 +127,10 @@
                 <button id="main-tab-2-btn" onclick="switchMainTab(2)" class="px-3 sm:px-5 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer">
                     <i class="fa-solid fa-book-open"></i>
                     <span>② 知る―読書材生成</span>
+                </button>
+                <button id="main-tab-3-btn" onclick="switchMainTab(3)" class="px-3 sm:px-5 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>③ 趣旨説明</span>
                 </button>
             </div>
             <div class="flex items-center space-x-3">
@@ -281,7 +284,7 @@
                             </div>
                             <div>
                                 <h3 class="text-xs sm:text-sm font-bold text-slate-800">知る―読書材 生成エンジン</h3>
-                                <p class="text-[11px] text-slate-400">公式HPの情報、または投稿の内容をもとに記事を生成して提示します。</p>
+                                <p class="text-[11px] text-slate-400">過去の災害や防災・復興の取り組みをもとに、読み物記事を生成して提示します。</p>
                             </div>
                         </div>
 
@@ -309,8 +312,8 @@
                             </div>
                         </div>
                         <div class="mb-3 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                            <p class="text-xs font-bold text-slate-700 mb-1">情報源は自動で取得します</p>
-                            <p class="text-[10px] text-slate-500 leading-relaxed">指定位置または現在位置から関連する市区町村を特定し、自治体公式サイト等の防災・災害関連情報と、下のタグ条件に一致する投稿を組み合わせて記事を生成します。</p>
+                            <p class="text-xs font-bold text-slate-700 mb-1">過去の災害・防災の読み物記事を生成します</p>
+                            <p class="text-[10px] text-slate-500 leading-relaxed">選択した位置やタグ条件、読書時間に合わせて、過去の災害の教訓や防災・復興の取り組みに関する読み物記事を作成します。</p>
                         </div>
                         <div id="reader-post-source-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                             <label class="block text-xs font-bold text-slate-600">
@@ -349,6 +352,64 @@
                         <span>生成履歴 (クリックで読破)</span>
                     </h3>
                     <div id="reader-history-list" class="space-y-3 flex-1 overflow-y-auto max-h-[300px] md:max-h-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ③ 趣旨説明（PDF / PPT 埋め込み用）タブ -->
+            <div id="main-tab-content-3" class="w-full h-full hidden bg-slate-50/50 overflow-y-auto p-4 sm:p-6">
+                <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 flex flex-col space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
+                                <i class="fa-solid fa-file-pdf text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-800">プロジェクト趣旨説明（PDF / PPT 埋め込み枠）</h3>
+                                <p class="text-[11px] text-slate-400">作成したPDFまたはPPTの資料を本タブ内に埋め込んで表示できます。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex bg-slate-100 p-1 rounded-lg text-xs">
+                                <button type="button" id="embed-mode-pdf-btn" onclick="switchEmbedFormat('pdf')" class="px-3 py-1 rounded-md font-bold bg-white text-slate-800 shadow-2xs cursor-pointer">
+                                    PDF表示
+                                </button>
+                                <button type="button" id="embed-mode-ppt-btn" onclick="switchEmbedFormat('ppt')" class="px-3 py-1 rounded-md font-bold text-slate-500 hover:text-slate-800 cursor-pointer">
+                                    PPT表示
+                                </button>
+                            </div>
+                            <a id="embed-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium transition-colors">
+                                別タブで開く <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- PDF埋め込みコンテナ -->
+                    <div id="embed-pdf-panel" class="w-full h-[65vh] min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
+                        <iframe id="pdf-embed-frame" src="" title="趣旨説明 PDF" class="w-full h-full hidden border-0"></iframe>
+                        <div id="pdf-embed-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 space-y-2">
+                            <i class="fa-regular fa-file-pdf text-3xl text-slate-300"></i>
+                            <p class="font-bold text-slate-700">PDF埋め込み土台</p>
+                            <p class="text-[11px] text-slate-500 max-w-md leading-relaxed">
+                                <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">EMBED_FILES.pdfUrl</code> にPDFファイルのパス（例: <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">./purpose.pdf</code>）を指定すると、この領域にPDFが表示されます。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PPT埋め込みコンテナ -->
+                    <div id="embed-ppt-panel" class="hidden w-full h-[65vh] min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
+                        <iframe id="ppt-embed-frame" src="" title="趣旨説明 PPT" class="w-full h-full hidden border-0"></iframe>
+                        <div id="ppt-embed-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 space-y-3">
+                            <i class="fa-regular fa-file-powerpoint text-3xl text-slate-300"></i>
+                            <p class="font-bold text-slate-700">PPT / PPTX 埋め込み土台</p>
+                            <p class="text-[11px] text-slate-500 max-w-lg leading-relaxed">
+                                公開URLのビューアを使う場合は <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">EMBED_FILES.pptViewerUrl</code> に埋め込みURLを設定してください。ローカルファイル（<code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">./purpose.pptx</code>）を配布・開く場合は <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">EMBED_FILES.pptDownloadUrl</code> に指定するか、PDF化して「PDF表示」に <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">pdfUrl</code> を設定してください。
+                            </p>
+                            <a id="ppt-download-btn" href="#" download class="hidden px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium">
+                                PPTファイルをダウンロード / 開く
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -473,7 +534,7 @@
                                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span><span>悲しみ</span>
                             </button>
                             <button onclick="selectFeelingColor('indigo')" id="color-indigo" class="py-2 border border-slate-200 rounded-xl flex items-center justify-center space-x-1.5 transition-all hover:bg-indigo-50">
-                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-50"></span><span>葛藤</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span><span>葛藤</span>
                             </button>
                         </div>
                     </div>
@@ -604,8 +665,16 @@
         let editingId = null;
         let currentReplyTargetId = null;
         let activeMainTab = 1;
+        let activeEmbedFormat = 'pdf';
         let isHeatmapActive = false;
         let uploadedFileUrl = null;
+
+        // 趣旨説明のPDF / PPT埋め込み用パス設定（作成したファイルのパスをここに入力してください）
+        const EMBED_FILES = {
+            pdfUrl: '',          // 例: './purpose.pdf'
+            pptViewerUrl: '',    // 例: 'https://view.officeapps.live.com/op/embed.aspx?src=...'
+            pptDownloadUrl: ''   // 例: './purpose.pptx'
+        };
 
         let readerLocationMode = 'current';
         let readerTimeMinutes = 3;
@@ -617,8 +686,8 @@
                 time: 3,
                 dateStr: '2026/06/22',
                 locName: '神戸ポートタワー周辺',
-                title: '神戸ポートタワー周辺の震災記録概要',
-                content: `<p class="leading-relaxed mb-3">【概要】対象エリアである神戸ポートタワー周辺は、1995年1月17日の阪神・淡路大震災において、震度7の強い揺れに見舞われました。メリケンパーク周辺の岸壁は大破し液状化現象が発生しましたが、タワー自体の構造破壊は免れました。</p><p class="leading-relaxed">【復興】震災後はメリケンパークとして整備が進み、神戸の復興シンボルとしての役割を果たしました。</p>`
+                title: '神戸ポートタワー周辺の震災記録と復興の歩み',
+                content: `<p class="leading-relaxed mb-3">【過去の災害の記録】1995年1月17日午前5時46分に発生した阪神・淡路大震災では、神戸市中央区の臨海部でも強い揺れと液状化現象が観測され、メリケンパーク周辺の岸壁や構造物に大きな影響が及びました。発生直後は交通やライフラインが途絶え、地域の状況把握と安否確認が急務となりました。</p><p class="leading-relaxed">【防災・復興の取り組み】震災後、臨海部の復旧・整備が進められるとともに、災害の教訓を次の世代へ伝える場づくりや地域単位での避難行動・備蓄の見直しが続けられています。ハード面の整備に加えて、日常的な地域つながりと情報共有が防災力を支える鍵となっています。</p>`
             }
         ];
 
@@ -955,7 +1024,7 @@
                 quakeName: '阪神・淡路大震災',
                 mediaName: '関西テレビ放送株式会社',
                 content: '震災特別報道番組です。',
-		        youtubeUrl: 'https://www.youtube.com/watch?v=kXlbyPIse_o',
+                youtubeUrl: 'https://www.youtube.com/watch?v=kXlbyPIse_o',
                 replies: [],
                 likes: 12,
                 liked: false,
@@ -971,6 +1040,7 @@
             initLeafletMap();
             renderTimeline();
             renderReaderHistoryList();
+            initEmbedTab();
         });
 
         // スマホ/PC表示モード切り替え処理（新機能）
@@ -1037,20 +1107,79 @@
             activeMainTab = tabIndex;
             const content1 = document.getElementById('main-tab-content-1');
             const content2 = document.getElementById('main-tab-content-2');
+            const content3 = document.getElementById('main-tab-content-3');
             const btn1 = document.getElementById('main-tab-1-btn');
             const btn2 = document.getElementById('main-tab-2-btn');
+            const btn3 = document.getElementById('main-tab-3-btn');
+
+            const activeCls = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-xs transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
+            const inactiveCls = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
+
+            content1?.classList.toggle('hidden', tabIndex !== 1);
+            content2?.classList.toggle('hidden', tabIndex !== 2);
+            content3?.classList.toggle('hidden', tabIndex !== 3);
+
+            if (btn1) btn1.className = tabIndex === 1 ? activeCls : inactiveCls;
+            if (btn2) btn2.className = tabIndex === 2 ? activeCls : inactiveCls;
+            if (btn3) btn3.className = tabIndex === 3 ? activeCls : inactiveCls;
 
             if (tabIndex === 1) {
-                content1.classList.remove('hidden');
-                content2.classList.add('hidden');
-                btn1.className = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-xs transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
-                btn2.className = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
                 setTimeout(() => { if (map) map.invalidateSize(); }, 100);
-            } else {
-                content1.classList.add('hidden');
-                content2.classList.remove('hidden');
-                btn2.className = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 shadow-xs transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
-                btn1.className = "px-3 sm:px-5 py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 transition-all flex items-center space-x-1.5 sm:space-x-2 cursor-pointer";
+            }
+        }
+
+        // ③ 趣旨説明タブ（PDF / PPT 埋め込み初期化・切り替え）
+        function initEmbedTab() {
+            const pdfFrame = document.getElementById('pdf-embed-frame');
+            const pdfPlaceholder = document.getElementById('pdf-embed-placeholder');
+            if (EMBED_FILES.pdfUrl && pdfFrame && pdfPlaceholder) {
+                pdfFrame.src = EMBED_FILES.pdfUrl;
+                pdfFrame.classList.remove('hidden');
+                pdfPlaceholder.classList.add('hidden');
+            }
+
+            const pptFrame = document.getElementById('ppt-embed-frame');
+            const pptPlaceholder = document.getElementById('ppt-embed-placeholder');
+            const pptDownloadBtn = document.getElementById('ppt-download-btn');
+            if (EMBED_FILES.pptViewerUrl && pptFrame && pptPlaceholder) {
+                pptFrame.src = EMBED_FILES.pptViewerUrl;
+                pptFrame.classList.remove('hidden');
+                pptPlaceholder.classList.add('hidden');
+            } else if (EMBED_FILES.pptDownloadUrl && pptDownloadBtn) {
+                pptDownloadBtn.href = EMBED_FILES.pptDownloadUrl;
+                pptDownloadBtn.classList.remove('hidden');
+            }
+
+            switchEmbedFormat('pdf');
+        }
+
+        function switchEmbedFormat(format) {
+            activeEmbedFormat = format;
+            const pdfPanel = document.getElementById('embed-pdf-panel');
+            const pptPanel = document.getElementById('embed-ppt-panel');
+            const pdfBtn = document.getElementById('embed-mode-pdf-btn');
+            const pptBtn = document.getElementById('embed-mode-ppt-btn');
+            const extLink = document.getElementById('embed-external-link');
+
+            const onCls = "px-3 py-1 rounded-md font-bold bg-white text-slate-800 shadow-2xs cursor-pointer";
+            const offCls = "px-3 py-1 rounded-md font-bold text-slate-500 hover:text-slate-800 cursor-pointer";
+
+            pdfPanel?.classList.toggle('hidden', format !== 'pdf');
+            pptPanel?.classList.toggle('hidden', format !== 'ppt');
+            if (pdfBtn) pdfBtn.className = format === 'pdf' ? onCls : offCls;
+            if (pptBtn) pptBtn.className = format === 'ppt' ? onCls : offCls;
+
+            const activeUrl = format === 'pdf'
+                ? EMBED_FILES.pdfUrl
+                : (EMBED_FILES.pptViewerUrl || EMBED_FILES.pptDownloadUrl);
+
+            if (extLink) {
+                if (activeUrl) {
+                    extLink.href = activeUrl;
+                    extLink.classList.remove('hidden');
+                } else {
+                    extLink.classList.add('hidden');
+                }
             }
         }
 
@@ -1295,72 +1424,73 @@
             if (/^(?!\/\/)[a-z0-9_./-]+\.(?:png|jpe?g|gif|webp|mp4|webm|mov|ogg)$/i.test(url)) return url;
             return '';
         }
+
         // YouTubeのURLから動画IDを取得
-function getYouTubeId(value) {
-    try {
-        const url = new URL(String(value || ''));
-        const host = url.hostname.replace(/^www\./, '');
+        function getYouTubeId(value) {
+            try {
+                const url = new URL(String(value || ''));
+                const host = url.hostname.replace(/^www\./, '');
 
-        if (host === 'youtu.be') {
-            return url.pathname.slice(1).split('/')[0];
-        }
+                if (host === 'youtu.be') {
+                    return url.pathname.slice(1).split('/')[0];
+                }
 
-        if (host === 'youtube.com' || host === 'm.youtube.com') {
-            if (url.pathname === '/watch') {
-                return url.searchParams.get('v') || '';
+                if (host === 'youtube.com' || host === 'm.youtube.com') {
+                    if (url.pathname === '/watch') {
+                        return url.searchParams.get('v') || '';
+                    }
+
+                    const match = url.pathname.match(
+                        /^\/(?:embed|shorts)\/([A-Za-z0-9_-]+)/
+                    );
+
+                    return match ? match[1] : '';
+                }
+            } catch (error) {
+                return '';
             }
 
-            const match = url.pathname.match(
-                /^\/(?:embed|shorts)\/([A-Za-z0-9_-]+)/
-            );
-
-            return match ? match[1] : '';
+            return '';
         }
-    } catch (error) {
-        return '';
-    }
 
-    return '';
-}
+        // YouTube動画プレーヤーを生成
+        function renderYouTubeEmbed(value) {
+            const videoId = getYouTubeId(value);
 
-// YouTube動画プレーヤーを生成
-function renderYouTubeEmbed(value) {
-    const videoId = getYouTubeId(value);
+            if (!videoId) return '';
 
-    if (!videoId) return '';
+            const id = encodeURIComponent(videoId);
 
-    const id = encodeURIComponent(videoId);
+            return `
+                <div class="mt-3 space-y-2"
+                     onclick="event.stopPropagation()">
 
-    return `
-        <div class="mt-3 space-y-2"
-             onclick="event.stopPropagation()">
+                    <div class="relative w-full overflow-hidden rounded-xl bg-black"
+                         style="aspect-ratio:16/9">
 
-            <div class="relative w-full overflow-hidden rounded-xl bg-black"
-                 style="aspect-ratio:16/9">
+                        <iframe
+                            class="absolute inset-0 w-full h-full"
+                            src="https://www.youtube-nocookie.com/embed/${id}"
+                            title="YouTube動画"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
 
-                <iframe
-                    class="absolute inset-0 w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/${id}"
-                    title="YouTube動画"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen>
-                </iframe>
+                    </div>
 
-            </div>
-
-            <a
-                href="https://www.youtube.com/watch?v=${id}"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="event.stopPropagation()"
-                class="text-xs text-blue-600 underline">
-                YouTubeで動画を開く ↗
-            </a>
-        </div>
-    `;
-}
+                    <a
+                        href="https://www.youtube.com/watch?v=${id}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="event.stopPropagation()"
+                        class="text-xs text-blue-600 underline">
+                        YouTubeで動画を開く ↗
+                    </a>
+                </div>
+            `;
+        }
 
         window.applyMapTagFilters = function() {
             activeDisasterTypeFilter = document.getElementById('map-disaster-filter')?.value || '';
@@ -1945,23 +2075,102 @@ function renderYouTubeEmbed(value) {
             });
         }
 
-        // 位置から市区町村を特定し、自治体公式サイト等の公開情報を取得する
-        const MUNICIPALITY_SITE_HINTS = {
-            '神戸市': 'https://www.city.kobe.lg.jp/',
-            '京田辺市': 'https://www.city.kyotanabe.lg.jp/',
-            '田辺市': 'https://www.city.tanabe.lg.jp/',
-            '京都市': 'https://www.city.kyoto.lg.jp/',
-            '大阪市': 'https://www.city.osaka.lg.jp/'
+        // 過去の災害や防災・復興の取り組みに関する読み物記事を生成する
+        const DISASTER_READINGS = {
+            '地震': {
+                headline: '揺れの記憶から学ぶ、建物・避難・地域の備え',
+                past: '過去の地震災害では、激しい揺れによる建物被害やライフラインの停止、さらには二次的な火災や液状化が重なり、発災直後の数日間は情報の錯綜や避難生活の厳しさが大きな課題となりました。地域によっては交通網が寸断され、近隣住民同士の助け合いや安否確認が命を守る行動につながった事例が多く残されています。',
+                prevention: '現在では、家具の固定や非常用備蓄の定期点検といった家庭内の対策に加え、ハザードマップを用いた避難経路・避難場所の確認、地域防災訓練を通じた顔の見える関係づくりが重視されています。過去の記録を「遠い出来事」で終わらせず、日常の行動へと結びつけることが防災力の土台になります。'
+            },
+            '津波': {
+                headline: '「早く・高く」逃げる行動と沿岸部の防災対策',
+                past: '津波を伴う災害では、揺れが収まったあとも短時間で水位が上昇し、広範囲に浸水被害が及ぶおそれがあります。過去の経験からは、警報や自然のサインを待たずに高台や避難ビルなどへ迅速に避難することの重要性、そして津波の到達や引き波の危険性を正しく理解しておく必要性が繰り返し示されています。',
+                prevention: '沿岸部や河川沿いでは、津波避難タワーや避難経路標識の整備が進められるとともに、自分の現在地から最短で高台へ向かうルートを実際に歩いて確かめる取り組みが広がっています。時間帯や天候、同行者の有無を想定して複数の避難手段を持っておくことが重要です。'
+            },
+            '洪水': {
+                headline: '河川水位の変化と「早めの避難判断」の大切さ',
+                past: '集中豪雨や台風に伴う洪水では、短時間に河川の水位が急上昇し、堤防付近や低地で浸水が発生することがあります。夜間や視界が悪い状況での移動は危険を伴うため、雨量や河川情報の推移を早めに把握し、危険が高まる前に安全な場所へ移る判断が被害軽減につながります。',
+                prevention: '浸水想定区域の確認や水位・雨量情報の活用に加え、避難タイミングの目安を家族や地域で共有しておく「マイ・タイムライン」の考え方が役立ちます。地下空間や低地を避ける行動とあわせ、停電や断水に備えた準備も欠かせません。'
+            },
+            '豪雨': {
+                headline: '線状降水帯・大雨に備える生活と地域の見守り',
+                past: '短時間に猛烈な雨が降る豪雨災害では、都市部での道路冠水やアンダーパスの浸水、中山間部での土砂災害や河川増水が同時に起こりやすくなります。気象情報の急変に気づきにくく、通学路や通勤経路の危険箇所に遭遇するケースも報告されています。',
+                prevention: '大雨警報や危険度分布を確認する習慣とともに、冠水しやすい道路や斜面付近を把握しておくことが大切です。また、高齢者や子どもなど配慮が必要な方への声かけや情報共有を地域で行うことで、孤立を防ぐ取り組みが進められています。'
+            },
+            '土砂災害': {
+                headline: '前兆を見逃さず、斜面や渓流から離れる備え',
+                past: '長雨や集中豪雨、あるいは地震後の地盤の緩みによって発生する土石流やがけ崩れ・地すべりは、発生までの時間が短く、住宅地や道路に甚大な被害をもたらすことがあります。山すそや急傾斜地の近くでは、わずかな変化や異変が危険のサインとなる場合があります。',
+                prevention: '土砂災害警戒区域や特別警戒区域を確認し、雨量が増えた際には斜面から離れた建物や指定された安全な場所へ早めに避難することが基本となります。砂防設備の整備や斜面の点検とあわせ、住民一人ひとりが危険区域を知っておくことが減災につながります。'
+            },
+            '台風': {
+                headline: '強風・大雨・高潮を見据えた事前の備え',
+                past: '台風接近時には、暴風による飛散物や停電、大雨による浸水・土砂災害、さらには満潮時刻と重なった場合の高潮など、複合的なリスクが生じます。接近前から強風対策や備蓄を済ませておくことで、災害発生時の負担や危険を大きく減らすことができます。',
+                prevention: '進路予報の段階から窓やベランダ周辺の飛ばされやすいものを整理し、懐中電灯・モバイルバッテリー・飲料水・非常食を確認しておくことが有効です。暴風域に入る前の早めの行動を心がけることが、安全な避難につながります。'
+            },
+            '火災': {
+                headline: '地震・災害時の出火防止と延焼を抑える視点',
+                past: '大規模地震の発生時には、電気機器や暖房器具、通電再開時の要因などから火災が発生し、消火栓や道路の損傷によって初期消火や消防活動が難航する事例がありました。木造住宅が密集する地域では、延焼の広がりが大きな課題となります。',
+                prevention: '避難する際のブレーカー遮断や感震ブレーカーの設置、消火器の位置確認などの日頃の備えが重要です。地域で消火機材や可搬ポンプの使い方を訓練しておくことも、初期対応力を高める取り組みとして注目されています。'
+            },
+            '液状化': {
+                headline: '地盤の特性を知り、復旧・復興につなげる取り組み',
+                past: '砂地盤や埋立地などで強い揺れが起きると、地下水位の上昇によって地盤が液状化し、マンホールの浮上、歩道や宅地の沈下・傾斜、上下水道管への影響などが生じることがあります。復旧には地盤やインフラの状態に応じた段階的な工事が必要となります。',
+                prevention: '地域の地盤特性や液状化リスクを知っておくことは、災害時の歩行や車両通行の注意、復旧過程の理解につながります。近年では地盤改良やインフラの強靭化、地域ごとの防災計画への反映が進められています。'
+            },
+            'その他': {
+                headline: '過去の教訓を日常の防災・復興の取り組みへ',
+                past: '過去の災害の記録を振り返ると、被害の様相は地域や季節、時代によってさまざまですが、「事前の備え」「情報の共有」「地域の助け合い」がいずれの場面でも重要な役割を果たしてきたことがわかります。',
+                prevention: '防災は特別な行事だけでなく、日々の暮らしの中で無理なく続けられる工夫の積み重ねです。地域の記録や体験談に触れ、自分や身近な人が取るべき行動を言葉にしておくことが、次の世代へとつながる備えになります。'
+            }
         };
 
-        async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                return await fetch(url, { ...options, signal: controller.signal });
-            } finally {
-                clearTimeout(timeoutId);
-            }
+        function buildDisasterReadingArticle({ locName, disasterTypeFilter, quakeNameFilter, timeMinutes, matchedPosts }) {
+            const key = DISASTER_READINGS[disasterTypeFilter] ? disasterTypeFilter : (matchedPosts[0]?.disasterType && DISASTER_READINGS[matchedPosts[0].disasterType] ? matchedPosts[0].disasterType : 'その他');
+            const topic = DISASTER_READINGS[key];
+            const quakeLine = quakeNameFilter
+                ? `<p class="leading-relaxed mb-3">【関連する震災の視点】「${escapeHtml(quakeNameFilter)}」の経験や記録からは、発災直後の対応だけでなく、中長期的な生活再建や記憶の継承をどのように支えていくかという問いが投げかけられてきました。地域の歩みを振り返ることは、現在の防災計画や地域活動を考える手がかりになります。</p>`
+                : '';
+
+            const postCount = timeMinutes === 3 ? 2 : timeMinutes === 10 ? 4 : 6;
+            const excerptPosts = matchedPosts.slice(0, postCount);
+            const postStoriesHtml = excerptPosts.length
+                ? `<div class="mt-4 pt-3 border-t border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-800 mb-2">アーカイブに寄せられた記憶・記録の一端</h4>
+                    <div class="space-y-2.5">
+                        ${excerptPosts.map(p => `
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <p class="text-[10px] text-slate-400 mb-0.5">${escapeHtml(p.date || '')} ／ ${escapeHtml(p.location || '')}</p>
+                                <p class="font-bold text-slate-800 mb-1">${escapeHtml(p.title || '')}</p>
+                                <p class="leading-relaxed whitespace-pre-wrap">${escapeHtml(p.content || '')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`
+                : '';
+
+            const extendedSection = timeMinutes >= 10
+                ? `<p class="leading-relaxed mb-3">【記憶をつなぐ防災教育・地域活動】災害の体験を直接持たない世代が増える中、当時の写真や記録、地域の取り組みをわかりやすく語り継ぐ工夫が各地で行われています。追悼や学習の場、防災訓練などを通じて「自分ごと」として考える機会を持つことが、災害時の冷静な判断につながります。</p>`
+                : '';
+
+            const deepSection = timeMinutes >= 20
+                ? `<p class="leading-relaxed mb-3">【復興のプロセスとこれからの備え】災害からの復興は、建物やインフラの復旧にとどまらず、暮らしの安心や地域のつながりを取り戻していく長い過程でもあります。過去の事例から学べるのは、平時から多様な立場の人々が情報を共有し、支え合える仕組みを育てておくことの大切さです。今日できる小さな備えと対話が、未来の安全を形づくります。</p>`
+                : '';
+
+            return {
+                title: `${locName}周辺と${topic.headline}`,
+                content: `
+                    <div class="mb-4 p-3 bg-slate-50 rounded-lg text-[11px] text-slate-600">
+                        <p class="font-bold text-slate-700 mb-1">読み物テーマ</p>
+                        <p>対象エリア：${escapeHtml(locName)} ／ 災害種別：${escapeHtml(disasterTypeFilter || 'すべて')} ／ 震災名：${escapeHtml(quakeNameFilter || 'すべて')} ／ 想定読書時間：${escapeHtml(String(timeMinutes))}分</p>
+                    </div>
+                    <p class="leading-relaxed mb-3">【過去の災害と教訓】${escapeHtml(topic.past)}</p>
+                    ${quakeLine}
+                    <p class="leading-relaxed mb-3">【防災・復興の取り組み】${escapeHtml(topic.prevention)}</p>
+                    ${extendedSection}
+                    ${deepSection}
+                    ${postStoriesHtml}
+                `
+            };
         }
 
         function getBrowserLocation() {
@@ -1970,180 +2179,56 @@ function renderYouTubeEmbed(value) {
                 navigator.geolocation.getCurrentPosition(
                     position => resolve({ lat: position.coords.latitude, lng: position.coords.longitude }),
                     () => resolve(null),
-                    { enableHighAccuracy: false, maximumAge: 300000, timeout: 7000 }
+                    { enableHighAccuracy: false, maximumAge: 300000, timeout: 5000 }
                 );
             });
         }
 
         async function resolveReaderPlace() {
-            let coords = null;
-            let typedPlace = '';
-            let address = {};
-            let displayName = '地図中心周辺';
             if (readerLocationMode === 'specified') {
-                typedPlace = document.getElementById('reader-spec-input')?.value.trim() || '';
+                const typedPlace = document.getElementById('reader-spec-input')?.value.trim() || '';
                 if (!typedPlace) throw new Error('指定位置を入力してください。');
-                const searchUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=ja&q=${encodeURIComponent(typedPlace)}`;
-                const response = await fetchWithTimeout(searchUrl, { headers: { 'Accept': 'application/json' } }, 10000);
-                if (response.ok) {
-                    const results = await response.json();
-                    if (results && results[0]) {
-                        coords = { lat: Number(results[0].lat), lng: Number(results[0].lon) };
-                        address = results[0].address || {};
-                        displayName = results[0].display_name || typedPlace;
-                    }
-                }
-            } else {
-                coords = await getBrowserLocation();
-                // 位置情報を許可しない場合は、現在表示中の地図中心を利用する
-                if (!coords && map) {
-                    const center = map.getCenter();
-                    coords = { lat: center.lat, lng: center.lng };
-                }
-            }
-
-            const getMunicipality = a => a.city || a.town || a.village || a.municipality || a.city_district || a.borough || a.county || '';
-            let municipality = getMunicipality(address);
-            let prefecture = address.state || address.province || '';
-            if (coords && Number.isFinite(coords.lat) && Number.isFinite(coords.lng) && !municipality) {
                 try {
-                    // Nominatim 公開サーバーの利用頻度を抑え、住所検索直後は間隔を空ける
-                    if (readerLocationMode === 'specified') await new Promise(resolve => setTimeout(resolve, 1100));
-                    const reverseUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coords.lat}&lon=${coords.lng}&accept-language=ja`;
-                    const response = await fetchWithTimeout(reverseUrl, { headers: { 'Accept': 'application/json' } }, 10000);
+                    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ja&q=${encodeURIComponent(typedPlace)}`);
                     if (response.ok) {
-                        const result = await response.json();
-                        address = result.address || {};
-                        municipality = getMunicipality(address);
-                        prefecture = address.state || address.province || prefecture;
-                        const district = address.city_district || address.suburb || address.quarter || '';
-                        displayName = [prefecture, municipality, district].filter(Boolean).join(' ') || result.display_name || displayName;
-                    }
-                } catch (error) {
-                    console.warn('位置の住所情報を取得できませんでした:', error);
-                }
-            } else if (municipality) {
-                const district = address.city_district || address.suburb || address.quarter || '';
-                displayName = [prefecture, municipality, district].filter(Boolean).join(' ') || displayName;
-            }
-            if (!municipality && typedPlace) {
-                // 位置検索が曖昧でも、入力された市区町村名から公式サイトを探せるようにする
-                municipality = typedPlace.replace(/[0-9０-９].*$/, '').trim();
-            }
-            return { coords, municipality, prefecture, displayName };
-        }
-
-        function isJapaneseLocalGovernmentSite(rawUrl) {
-            try {
-                const host = new URL(rawUrl).hostname.toLowerCase();
-                return host.endsWith('.lg.jp') || host.endsWith('.tokyo.jp');
-            } catch (_) {
-                return false;
-            }
-        }
-
-        async function lookupMunicipalityOfficialSite(municipality) {
-            if (!municipality) return '';
-            if (MUNICIPALITY_SITE_HINTS[municipality]) return MUNICIPALITY_SITE_HINTS[municipality];
-            try {
-                const apiUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(municipality)}&language=ja&format=json&origin=*`;
-                const searchResponse = await fetchWithTimeout(apiUrl, { headers: { 'Accept': 'application/json' } }, 10000);
-                if (!searchResponse.ok) throw new Error('Wikidata検索に失敗しました');
-                const searchData = await searchResponse.json();
-                const candidates = (searchData.search || []).filter(item => item.label === municipality || (item.label || '').includes(municipality));
-                for (const candidate of candidates.slice(0, 4)) {
-                    const entityUrl = `https://www.wikidata.org/wiki/Special:EntityData/${candidate.id}.json`;
-                    const entityResponse = await fetchWithTimeout(entityUrl, { headers: { 'Accept': 'application/json' } }, 10000);
-                    if (!entityResponse.ok) continue;
-                    const entityData = await entityResponse.json();
-                    const entity = entityData.entities?.[candidate.id];
-                    const claims = entity?.claims?.P856 || [];
-                    const websites = claims.map(claim => claim.mainsnak?.datavalue?.value).filter(Boolean);
-                    const official = websites.find(url => isJapaneseLocalGovernmentSite(url));
-                    if (official) return official;
-                }
-            } catch (error) {
-                console.warn('自治体公式サイトの特定に失敗しました:', error);
-            }
-            return '';
-        }
-
-        function findDisasterRelatedLinks(markdown, homeUrl) {
-            const home = new URL(homeUrl);
-            const keyword = /防災|災害|ハザード|避難|地震|洪水|津波|台風|危機管理|地域防災|土砂|風水害|減災/i;
-            const found = [];
-            const pattern = /\[([^\]]{1,120})\]\((https?:\/\/[^)\s]+)\)/g;
-            let match;
-            while ((match = pattern.exec(markdown)) !== null) {
-                const label = match[1].replace(/\\./g, '').trim();
-                const href = match[2].replace(/&amp;/g, '&');
-                try {
-                    const parsed = new URL(href);
-                    const sameGovernmentDomain = parsed.hostname === home.hostname || parsed.hostname.endsWith('.' + home.hostname);
-                    if (sameGovernmentDomain && keyword.test(label + ' ' + parsed.pathname) && !found.some(item => item.url === parsed.href)) {
-                        found.push({ title: label || '防災・災害関連情報', url: parsed.href });
+                        const data = await response.json();
+                        if (data && data[0]?.display_name) {
+                            return data[0].display_name.split(',').slice(0, 3).join(' ').trim() || typedPlace;
+                        }
                     }
                 } catch (_) {}
+                return typedPlace;
             }
-            return found.slice(0, 2);
-        }
 
-        async function readOfficialPage(url) {
-            // Jina Reader を経由して自治体公式ページの本文を取得。元ページURLを必ず出典として保持する。
-            const readerUrl = `https://r.jina.ai/${url}`;
-            const response = await fetchWithTimeout(readerUrl, { headers: { 'Accept': 'text/plain' } }, 15000);
-            if (!response.ok) throw new Error(`公式ページの取得に失敗しました（${response.status}）`);
-            const text = await response.text();
-            if (!text || text.trim().length < 80) throw new Error('公式ページから十分な本文を取得できませんでした');
-            return text.slice(0, 18000);
-        }
-
-        function extractOfficialHighlights(markdown) {
-            const plain = String(markdown || '')
-                .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-                .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '$1')
-                .replace(/^\s*[-*]{1,}\s*$/gm, '')
-                .replace(/\r/g, '');
-            const paragraphs = plain.split(/\n\s*\n/).map(part => part.replace(/^#{1,6}\s*/gm, '').trim())
-                .filter(part => part.length >= 35 && !/^https?:\/\//i.test(part));
-            const keywords = /防災|災害|ハザード|避難|地震|洪水|津波|台風|危機管理|土砂|警戒|浸水|被害|復旧|復興/;
-            const ranked = paragraphs.map((text, index) => ({ text, index, score: (keywords.test(text) ? 3 : 0) + (text.length < 900 ? 1 : 0) }))
-                .sort((a, b) => b.score - a.score || a.index - b.index);
-            const selected = ranked.slice(0, 4).sort((a, b) => a.index - b.index).map(item => item.text);
-            return (selected.length ? selected : paragraphs.slice(0, 3)).map(text => text.slice(0, 850));
-        }
-
-        async function collectMunicipalOfficialSources(municipality) {
-            if (!municipality) return { homeUrl: '', sources: [], warning: '位置から市区町村を特定できなかったため、自治体公式HPを自動取得できませんでした。' };
-            const homeUrl = await lookupMunicipalityOfficialSite(municipality);
-            if (!homeUrl) return { homeUrl: '', sources: [], warning: `${municipality}の公式HPを自動特定できませんでした。` };
-            try {
-                const homeText = await readOfficialPage(homeUrl);
-                const relevantLinks = findDisasterRelatedLinks(homeText, homeUrl);
-                const targets = relevantLinks.length ? relevantLinks : [{ title: `${municipality} 公式サイト`, url: homeUrl }];
-                const pages = await Promise.all(targets.map(async target => {
-                    try {
-                        const markdown = target.url === homeUrl ? homeText : await readOfficialPage(target.url);
-                        return { title: target.title, url: target.url, highlights: extractOfficialHighlights(markdown) };
-                    } catch (error) {
-                        console.warn('関連公式ページの取得に失敗しました:', target.url, error);
-                        return null;
+            const coords = await getBrowserLocation();
+            if (coords) {
+                try {
+                    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.lat}&lon=${coords.lng}&accept-language=ja`);
+                    if (response.ok) {
+                        const result = await response.json();
+                        const addr = result.address || {};
+                        const label = [addr.state, addr.city || addr.town || addr.village, addr.city_district || addr.suburb].filter(Boolean).join(' ');
+                        if (label) return label;
                     }
-                }));
-                const sources = pages.filter(page => page && page.highlights.length);
-                return { homeUrl, sources, warning: sources.length ? '' : '自治体公式HPは特定できましたが、防災・災害関連の本文を取得できませんでした。' };
-            } catch (error) {
-                console.warn('自治体公式HPの読み込みに失敗しました:', error);
-                return { homeUrl, sources: [], warning: '自治体公式HPの本文を取得できませんでした。通信制限等の可能性があります。' };
+                } catch (_) {}
+                return `現在地周辺（${coords.lat.toFixed(2)}, ${coords.lng.toFixed(2)}）`;
             }
+
+            if (map) {
+                const center = map.getCenter();
+                return `地図表示エリア周辺（${center.lat.toFixed(2)}, ${center.lng.toFixed(2)}）`;
+            }
+            return '神戸周辺エリア';
         }
 
         async function generateReaderMaterial() {
             const container = document.getElementById('reader-output-container');
             const button = document.getElementById('generate-reader-btn');
             if (!container) return;
+
             const disasterTypeFilter = document.getElementById('reader-disaster-filter')?.value || '';
             const quakeNameFilter = document.getElementById('reader-quake-filter')?.value || '';
+
             if (readerLocationMode === 'specified' && !document.getElementById('reader-spec-input')?.value.trim()) {
                 alert('指定位置を入力してください。');
                 return;
@@ -2151,98 +2236,50 @@ function renderYouTubeEmbed(value) {
 
             if (button) {
                 button.disabled = true;
-                button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>公式情報・投稿を取得中...</span>';
+                button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>読み物記事を生成中...</span>';
             }
             container.innerHTML = `
                 <div class="flex flex-col items-center justify-center py-12 space-y-3">
                     <div class="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-                    <p class="text-xs text-slate-500">関連自治体の公式情報と投稿を確認しています...</p>
+                    <p class="text-xs text-slate-500">過去の災害や防災の取り組みをもとに記事を作成しています...</p>
                 </div>`;
 
             try {
-                const place = await resolveReaderPlace();
-                const locName = place.displayName || place.municipality || '指定位置周辺';
-                const official = await collectMunicipalOfficialSources(place.municipality);
+                const locName = await resolveReaderPlace();
                 const matchedPosts = posts.filter(post => {
                     if (disasterTypeFilter && (post.disasterType || '') !== disasterTypeFilter) return false;
                     if (quakeNameFilter && (post.quakeName || '') !== quakeNameFilter) return false;
                     return true;
                 }).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
-                const selectedPosts = readerTimeMinutes === 3
-                    ? matchedPosts.slice(0, 3)
-                    : readerTimeMinutes === 10
-                        ? matchedPosts.slice(0, 8)
-                        : matchedPosts;
+                const article = buildDisasterReadingArticle({
+                    locName,
+                    disasterTypeFilter,
+                    quakeNameFilter,
+                    timeMinutes: readerTimeMinutes,
+                    matchedPosts
+                });
 
-                const officialSections = official.sources.map((source, index) => {
-                    const excerptHtml = source.highlights.map(text => `<p class="leading-relaxed mb-2 whitespace-pre-wrap">${escapeHtml(text)}</p>`).join('');
-                    return `<section class="mb-4 border-b border-slate-100 pb-3">
-                        <h4 class="font-bold text-slate-800 mb-1">自治体公式情報 ${index + 1}：${escapeHtml(source.title)}</h4>
-                        ${excerptHtml}
-                        <p class="text-[10px] mt-2"><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline break-all">公式ページを確認する</a></p>
-                    </section>`;
-                }).join('');
+                const now = new Date();
+                const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
 
-                const postSections = selectedPosts.map((post, index) => `
-                    <section class="border-b border-slate-100 pb-3 mb-3">
-                        <p class="text-[10px] text-slate-400 mb-1">投稿記録 ${index + 1} ／ ${escapeHtml(post.date || '日付不明')} ／ ${escapeHtml(post.location || '場所未設定')}</p>
-                        <h4 class="font-bold text-slate-800 mb-1">${escapeHtml(post.title || '無題の投稿')}</h4>
-                        <p class="text-[10px] text-blue-700 mb-2">災害種別：${escapeHtml(post.disasterType || '未設定')}${post.quakeName ? ` ／ 震災名：${escapeHtml(post.quakeName)}` : ''}</p>
-                        <p class="leading-relaxed whitespace-pre-wrap">${escapeHtml(post.content || '本文なし')}</p>
-                        ${post.type === 'media' && post.mediaName ? `<p class="text-[10px] text-slate-400 mt-2">報道機関：${escapeHtml(post.mediaName)}</p>` : ''}
-                    </section>`).join('');
-
-                const tags = `災害種別：${disasterTypeFilter || 'すべて'} ／ 震災名：${quakeNameFilter || 'すべて'}`;
-                const officialNote = official.warning
-                    ? `<p class="text-[11px] text-amber-700 bg-amber-50 rounded-lg p-3 mb-3">${escapeHtml(official.warning)}${official.homeUrl ? ` <a href="${escapeHtml(official.homeUrl)}" target="_blank" rel="noopener noreferrer" class="underline">自治体公式HPを開く</a>` : ''}</p>`
-                    : `<p class="text-[10px] text-slate-500 mb-3">自治体公式HP等から防災・災害関連の公開情報を自動取得しました。本文は取得できた箇所を抜粋・整理しています。</p>`;
-
-                if (!official.sources.length && !selectedPosts.length) {
-                    container.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">
-                        <i class="fa-solid fa-circle-info text-2xl mb-2 block text-slate-300"></i>
-                        ${officialNote}
-                        タグ条件に一致する投稿も見つかりませんでした。位置またはタグ条件を変更して再度お試しください。
-                    </div>`;
-                    return;
-                }
-
-                const content = `
-                    <div class="mb-4 p-3 bg-slate-50 rounded-lg">
-                        <p class="font-bold text-slate-700 mb-1">記事の対象</p>
-                        <p>対象地域：${escapeHtml(locName)}${place.municipality ? `（${escapeHtml(place.municipality)}）` : ''}</p>
-                        <p>${escapeHtml(tags)}</p>
-                        <p class="mt-1">該当投稿：${matchedPosts.length}件 ／ 記事掲載：${selectedPosts.length}件 ／ 公式情報：${official.sources.length}ページ</p>
-                    </div>
-                    ${officialNote}
-                    ${officialSections ? `<h4 class="text-sm font-bold text-slate-800 mb-2">1. 自治体公式HP等の情報</h4>${officialSections}` : ''}
-                    ${postSections ? `<h4 class="text-sm font-bold text-slate-800 mt-4 mb-2">${officialSections ? '2' : '1'}. タグに一致する投稿記録</h4>${postSections}` : `<p class="text-xs text-slate-500 mt-3">選択したタグ条件に一致する投稿はありませんでした。</p>`}
-                    <p class="text-[10px] text-slate-400 mt-3">※公式情報と投稿記録は区別して掲載しています。投稿内容は投稿者による記録であり、公的な認定・検証を意味しません。</p>
-                    <p class="text-[10px] text-slate-400">位置情報：© OpenStreetMap contributors（Nominatim）</p>
-                `;
-                const title = `${place.municipality || locName}の防災・災害情報と投稿記録`;
-                const sources = official.sources.map(source => ({ title: source.title, url: source.url }));
-                if (official.homeUrl && !sources.some(source => source.url === official.homeUrl)) {
-                    sources.unshift({ title: `${place.municipality}公式HP`, url: official.homeUrl });
-                }
                 const newHistoryItem = {
                     id: Date.now(),
                     time: readerTimeMinutes,
-                    dateStr: '今日',
+                    dateStr,
                     locName,
-                    title,
+                    title: article.title,
                     disasterTypeFilter,
                     quakeNameFilter,
-                    sourceType: 'combined',
-                    sources,
-                    content
+                    sourceType: 'article',
+                    content: article.content
                 };
                 readerHistory.unshift(newHistoryItem);
                 renderReaderHistoryList();
                 displayReaderMaterial(newHistoryItem);
             } catch (error) {
-                console.error('読書材の自動生成に失敗しました:', error);
-                container.innerHTML = `<div class="text-center py-10 text-rose-600 text-xs">情報の取得中にエラーが発生しました。通信環境を確認して再度お試しください。<p class="text-slate-400 mt-2">${escapeHtml(error.message || '不明なエラー')}</p></div>`;
+                console.error('読書材の生成に失敗しました:', error);
+                container.innerHTML = `<div class="text-center py-10 text-rose-600 text-xs">記事の生成中にエラーが発生しました。<p class="text-slate-400 mt-2">${escapeHtml(error.message || '不明なエラー')}</p></div>`;
             } finally {
                 if (button) {
                     button.disabled = false;
@@ -2255,28 +2292,15 @@ function renderYouTubeEmbed(value) {
         function displayReaderMaterial(item) {
             const container = document.getElementById('reader-output-container');
             if (!container) return;
-            const sourceLabel = item.sourceType === 'combined'
-                ? '📘 自治体公式情報・投稿から自動生成'
-                : item.sourceType === 'official'
-                    ? '📘 公式HPをもとにした記事'
-                    : item.sourceType === 'posts'
-                        ? '📚 投稿をもとにした記事'
-                        : '📊 読書材';
-            const sourceLink = Array.isArray(item.sources) && item.sources.length
-                ? `<div class="text-[10px] text-slate-500 mt-3"><p class="font-bold mb-1">参照した公式情報</p>${item.sources.map(source => `<p class="mb-1">・<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline break-all">${escapeHtml(source.title || source.url)}</a></p>`).join('')}</div>`
-                : item.sourceType === 'official' && item.sourceUrl
-                    ? `<p class="text-[10px] text-slate-500 mt-2">出典：<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline break-all">${escapeHtml(item.sourceUrl)}</a></p>`
-                    : '';
 
             container.innerHTML = `
                 <div class="prose prose-slate max-w-none text-xs text-slate-600 space-y-1">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
-                        <span class="text-[10px] font-bold text-slate-400">${sourceLabel} [${item.time}分モード]</span>
+                        <span class="text-[10px] font-bold text-slate-400">📖 災害・防災 読み物記事 [${item.time}分モード]</span>
                         <span class="text-[10px] text-slate-400">位置: ${escapeHtml(item.locName || '指定なし')}</span>
                     </div>
                     <h3 class="text-sm font-bold text-slate-800 mb-2">${escapeHtml(item.title || '読書材')}</h3>
                     ${item.content || ''}
-                    ${sourceLink}
                     <button onclick="finishReadingAndGoToPost()" class="w-full mt-6 py-3 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow-md flex items-center justify-center space-x-2 border border-slate-700 cursor-pointer">
                         <i class="fa-solid fa-pen-to-square"></i>
                         <span>読了：この記事をもとに記憶や想いをつなぐ（①へ）</span>
@@ -2298,7 +2322,7 @@ function renderYouTubeEmbed(value) {
                 el.onclick = () => displayReaderMaterial(item);
                 el.innerHTML = `
                     <div class="flex justify-between items-start mb-1">
-                        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[9px] font-bold">${item.sourceType === 'combined' ? '公式情報＋投稿' : item.sourceType === 'official' ? '公式HP' : item.sourceType === 'posts' ? '投稿' : '読書材'} ／ ${item.time}分</span>
+                        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[9px] font-bold">読み物記事 ／ ${item.time}分</span>
                         <span class="text-[10px] text-slate-400">${item.dateStr}</span>
                     </div>
                     <h4 class="text-xs font-bold text-slate-700">${escapeHtml(item.title)}</h4>
@@ -2314,6 +2338,7 @@ function renderYouTubeEmbed(value) {
         }
 
         window.switchMainTab = switchMainTab;
+        window.switchEmbedFormat = switchEmbedFormat;
         window.setViewMode = setViewMode;
         window.setReaderLocation = setReaderLocation;
         window.setReaderTime = setReaderTime;
