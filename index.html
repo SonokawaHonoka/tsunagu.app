@@ -82,23 +82,23 @@
                 </div>
 
                 <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        本アーカイブはデモ版です。<br>
-                        位置情報を使用することがあります。</div>
-                    <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
-                <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        設計・運用：園川 葡乃果<br>
-                        同志社大学 文化情報学部<br>
-                        cgjk0242[at]mail4.doshisha.ac.jp
-                    </p>
-                </div>
+                <p class="leading-relaxed tracking-wide">
+                    本アーカイブはデモ版です。<br>
+                    位置情報を使用することがあります。</div>
+                <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
             <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        共同研究者：沼野 蒼祇， 堀 華乃音， 弓手 大智， 大井 将生<br>
-                        同志社大学 文化情報学部・文化情報学研究科<br>
-                    </p>
-                </div>    
+                <p class="leading-relaxed tracking-wide">
+                    設計・運用：園川 葡乃果<br>
+                    同志社大学 文化情報学部<br>
+                    cgjk0242[at]mail4.doshisha.ac.jp
+                </p>
+            </div>
+        <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
+                <p class="leading-relaxed tracking-wide">
+                    共同研究者：沼野 蒼祇， 堀 華乃音， 弓手 大智， 大井 将生<br>
+                    同志社大学 文化情報学部・文化情報学研究科<br>
+                </p>
+            </div>
             
             </div>
             
@@ -1499,8 +1499,8 @@ function renderYouTubeEmbed(value) {
                 }
             }
             // YouTube動画表示
-            const youtubeSection = post.youtubeUrl
-                ? renderYouTubeEmbed(post.youtubeUrl)
+            const youtubeSection = p.youtubeUrl
+                ? renderYouTubeEmbed(p.youtubeUrl)
                 : '';
 
             let repliesHtml = p.replies ? p.replies.map(r => `
@@ -1568,6 +1568,11 @@ function renderYouTubeEmbed(value) {
                         fileSection = `<div class="mt-2"><img src="${escapeHtml(mediaUrl)}" class="h-16 w-24 object-cover rounded-lg border border-slate-100" onerror="this.style.display='none';"></div>`;
                     }
                 }
+
+                // YouTube動画表示
+                const youtubeSection = post.youtubeUrl
+                    ? renderYouTubeEmbed(post.youtubeUrl)
+                    : '';
 
                 let repliesHtml = '';
                 if (post.replies && post.replies.length > 0) {
