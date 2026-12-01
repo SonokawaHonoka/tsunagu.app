@@ -368,18 +368,15 @@
                                 <i class="fa-solid fa-file-pdf text-base"></i>
                             </div>
                             <div>
-                                <h3 class="text-xs sm:text-sm font-bold text-slate-800">プロジェクト趣旨説明（PDF / PPT 埋め込み枠）</h3>
-                                <p class="text-[11px] text-slate-400">作成したPDFまたはPPTの資料を本タブ内に埋め込んで表示できます。</p>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-800">プロジェクト趣旨説明</h3>
+                                
                             </div>
                         </div>
 
                         <div class="flex items-center gap-2">
                             <div class="flex bg-slate-100 p-1 rounded-lg text-xs">
                                 <button type="button" id="embed-mode-pdf-btn" onclick="switchEmbedFormat('pdf')" class="px-3 py-1 rounded-md font-bold bg-white text-slate-800 shadow-2xs cursor-pointer">
-                                    PDF表示
-                                </button>
-                                <button type="button" id="embed-mode-ppt-btn" onclick="switchEmbedFormat('ppt')" class="px-3 py-1 rounded-md font-bold text-slate-500 hover:text-slate-800 cursor-pointer">
-                                    PPT表示
+                                    趣旨説明
                                 </button>
                             </div>
                             <a id="embed-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-medium transition-colors">
@@ -672,7 +669,7 @@
         let isHeatmapActive = false;
         let uploadedFileUrl = null;
 
-        // 趣旨説明のPDF / PPT埋め込み用パス設定（作成したファイルのパスをここに入力してください）
+        // 趣旨説明PDF
         const EMBED_FILES = {
             pdfUrl: './予稿論文.pdf',          // 例: './purpose.pdf'
             pptViewerUrl: '',    // 例: 'https://view.officeapps.live.com/op/embed.aspx?src=...'
