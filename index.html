@@ -418,6 +418,21 @@
                     <label class="block font-bold text-slate-700 mb-1">報道局名 <span class="text-rose-500">*必須</span></label>
                     <input type="text" id="input-media-name" placeholder="例: 関西テレビ" class="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-1 focus:ring-slate-400 focus:outline-none">
                 </div>
+                <!-- YouTube動画URL入力欄 -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">
+                        YouTube動画URL（任意）
+                    </label>
+                    <input
+                        type="url"
+                        id="input-youtube-url"
+                        placeholder="https://www.youtube.com/watch?v=..."
+                        class="w-full p-2.5 border border-slate-200 rounded-xl focus:ring-1 focus:ring-slate-400 focus:outline-none"
+                    >
+                    <p class="text-[10px] text-slate-400 mt-1">
+                        YouTubeの共有リンクを貼り付けてください
+                    </p>
+                </div>
 
                 <div>
                     <label id="label-memory" class="block font-bold text-slate-700 mb-1">記憶・記録 (テキスト) <span class="text-slate-400 font-normal">※感情とどちらか一方は必須</span></label>
@@ -730,6 +745,7 @@
                 disasterType: '台風',
                 quakeName: '',
                 content: '台風です。皆さん、気を付けましょう。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=PEqxj0ioQAI',
                 imagePath: 'typhoon.JPEG',
                 feeling: 'indigo',
                 replies: [],
@@ -1263,6 +1279,72 @@
             if (/^(?!\/\/)[a-z0-9_./-]+\.(?:png|jpe?g|gif|webp|mp4|webm|mov|ogg)$/i.test(url)) return url;
             return '';
         }
+        // YouTubeのURLから動画IDを取得
+function getYouTubeId(value) {
+    try {
+        const url = new URL(String(value || ''));
+        const host = url.hostname.replace(/^www\./, '');
+
+        if (host === 'youtu.be') {
+            return url.pathname.slice(1).split('/')[0];
+        }
+
+        if (host === 'youtube.com' || host === 'm.youtube.com') {
+            if (url.pathname === '/watch') {
+                return url.searchParams.get('v') || '';
+            }
+
+            const match = url.pathname.match(
+                /^\/(?:embed|shorts)\/([A-Za-z0-9_-]+)/
+            );
+
+            return match ? match[1] : '';
+        }
+    } catch (error) {
+        return '';
+    }
+
+    return '';
+}
+
+// YouTube動画プレーヤーを生成
+function renderYouTubeEmbed(value) {
+    const videoId = getYouTubeId(value);
+
+    if (!videoId) return '';
+
+    const id = encodeURIComponent(videoId);
+
+    return `
+        <div class="mt-3 space-y-2"
+             onclick="event.stopPropagation()">
+
+            <div class="relative w-full overflow-hidden rounded-xl bg-black"
+                 style="aspect-ratio:16/9">
+
+                <iframe
+                    class="absolute inset-0 w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/${id}"
+                    title="YouTube動画"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <a
+                href="https://www.youtube.com/watch?v=${id}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                class="text-xs text-blue-600 underline">
+                YouTubeで動画を開く ↗
+            </a>
+        </div>
+    `;
+}
 
         window.applyMapTagFilters = function() {
             activeDisasterTypeFilter = document.getElementById('map-disaster-filter')?.value || '';
@@ -1416,6 +1498,10 @@
                     fileSection = `<img src="${escapeHtml(mediaUrl)}" class="w-full rounded-xl border border-slate-200 shadow-sm" onerror="this.style.display='none';">`;
                 }
             }
+            // YouTube動画表示
+            const youtubeSection = post.youtubeUrl
+                ? renderYouTubeEmbed(post.youtubeUrl)
+                : '';
 
             let repliesHtml = p.replies ? p.replies.map(r => `
                 <div class="bg-slate-50 p-2.5 rounded-xl text-xs text-slate-600 border border-slate-100">
@@ -1436,6 +1522,7 @@
                     <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap">${escapeHtml(p.content)}</p>
                     ${tagSection}
                     ${fileSection}
+                    ${youtubeSection}
                     ${feelingSection}
                     <div class="border-t border-slate-100 pt-3 space-y-2">
                         <h4 class="text-xs font-bold text-slate-700">繋がれた記憶 (${p.replies ? p.replies.length : 0})</h4>
@@ -1527,6 +1614,7 @@
                     <div class="flex flex-wrap gap-1 mb-2 text-[9px]"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">${escapeHtml(post.disasterType || '災害種別未設定')}</span>${post.quakeName ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">${escapeHtml(post.quakeName)}</span>` : ''}</div>
                     <p class="text-[11px] text-slate-600 leading-relaxed whitespace-pre-wrap">${escapeHtml(post.content)}</p>
                     ${fileSection}
+                    ${youtubeSection}
                     <div class="mt-3 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-50 pt-2">
                         <div class="flex items-center space-x-3">
                             <button onclick="event.stopPropagation(); toggleLike('${post.id}')" class="hover:text-rose-500 transition-colors flex items-center space-x-1">
@@ -1558,6 +1646,8 @@
             document.getElementById('input-text').value = post.content;
             document.getElementById('input-disaster-type').value = post.disasterType || '';
             document.getElementById('input-quake-name').value = post.quakeName || '';
+            document.getElementById('input-youtube-url').value =
+                post.youtubeUrl || '';
             
             if (post.type === 'media') {
                 setPostMode('media');
@@ -1745,6 +1835,13 @@
             const contentVal = document.getElementById('input-text').value || '内容が入ります';
             const disasterTypeVal = document.getElementById('input-disaster-type').value.trim();
             const quakeNameVal = document.getElementById('input-quake-name').value.trim();
+            const youtubeUrlVal =
+                document.getElementById('input-youtube-url').value.trim();
+            
+            if (youtubeUrlVal && !getYouTubeId(youtubeUrlVal)) {
+                alert('正しいYouTube動画URLを入力してください。');
+                return;
+            }
             const latLng = window.selectedLocation || { lat: 34.685, lng: 135.190 };
 
             if (isEditing) {
@@ -1756,6 +1853,7 @@
                     posts[pIdx].content = contentVal;
                     posts[pIdx].disasterType = disasterTypeVal;
                     posts[pIdx].quakeName = quakeNameVal;
+                    posts[pIdx].youtubeUrl = youtubeUrlVal;
                     if(uploadedFileUrl) posts[pIdx].imagePath = uploadedFileUrl;
                     if(currentPostMode === 'media') {
                         posts[pIdx].mediaName = document.getElementById('input-media-name').value;
@@ -1774,6 +1872,7 @@
                     content: contentVal,
                     disasterType: disasterTypeVal,
                     quakeName: quakeNameVal,
+                    youtubeUrl: youtubeUrlVal,
                     imagePath: uploadedFileUrl,
                     mediaName: currentPostMode === 'media' ? document.getElementById('input-media-name').value : '',
                     feeling: currentPostMode === 'user' ? selectedFeelingColorCode : '',
