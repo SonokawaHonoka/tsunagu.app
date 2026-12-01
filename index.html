@@ -88,22 +88,8 @@
                         読書材生成の際、「現在位置から作成」
                         を<br>選択すると
                         位置情報を使用します。</div>
-                    <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
-                <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        設計・運用：園川 葡乃果<br>
-                        同志社大学 文化情報学部<br>
-                        cgjk0242[at]mail4.doshisha.ac.jp
-                    </p>
-                </div>
-            <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        共同研究者<br>沼野 蒼祇，堀 華乃音<br>弓手 大智，大井 将生<br>
-                    </p>
-                </div>
-            
-            </div>
-            
+                    
+
             <div class="w-full flex flex-col items-center pb-20 z-10" id="intro-trigger">
                 <div class="animate-bounce mb-4 text-amber-500 flex flex-col items-center text-xs tracking-widest">
                     <span>SCROLL DOWN TO ENTER</span>
@@ -149,10 +135,10 @@
         <main id="app-viewport" class="flex-1 w-full flex relative overflow-hidden transition-all duration-300">
             
             <!-- ① 地図・タイムライン タブ -->
-            <div id="main-tab-content-1" class="w-full h-full flex flex-col md:flex-row transition-transform duration-500 ease-in-out">
+            <div id="main-tab-content-1" class="w-full h-full flex flex-col md:flex-row overflow-y-auto md:overflow-hidden transition-transform duration-500 ease-in-out">
                 
                 <!-- 地図エリア -->
-                <div id="map-panel" class="w-full md:w-7/12 h-1/2 md:h-full relative border-b md:border-b-0 md:border-r border-slate-100">
+                <div id="map-panel" class="w-full md:w-7/12 h-[42vh] min-h-[220px] md:h-full relative border-b md:border-b-0 md:border-r border-slate-100 shrink-0 md:shrink transition-all duration-200">
                     <div id="map" class="w-full h-full z-10 bg-slate-50"></div>
 
                     <!-- 公式ハザードマップ（初期状態は非表示） -->
@@ -221,9 +207,9 @@
                 </div>
 
                 <!-- タイムラインエリア -->
-                <div id="timeline-panel" class="w-full md:w-5/12 h-1/2 md:h-full flex flex-col bg-slate-50/50">
+                <div id="timeline-panel" class="w-full md:w-5/12 min-h-[68vh] md:min-h-0 flex-1 md:h-full flex flex-col bg-slate-50/50 transition-all duration-200">
                     
-                    <div class="bg-white border-b border-slate-100 p-3 sm:p-4 shrink-0 shadow-2xs">
+                    <div class="bg-white border-b border-slate-100 p-3 sm:p-4 shrink-0 shadow-2xs sticky top-0 md:static z-20">
                         <div class="flex flex-wrap gap-1.5 mb-2.5">
                             <button id="subtab-all" onclick="filterTimeline('all')" class="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 text-white text-[11px] sm:text-xs rounded-lg font-medium transition-all">全部見る</button>
                             <button id="subtab-years" onclick="toggleYearFilterModal(true)" class="px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1">
@@ -267,7 +253,7 @@
                         </div>
                     </div>
 
-                    <div id="timeline-container" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
+                    <div id="timeline-container" class="flex-1 md:overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
                     </div>
                 </div>
             </div>
@@ -357,8 +343,8 @@
             </div>
 
             <!-- ③ 趣旨説明（PDF / PPT 埋め込み用）タブ -->
-            <div id="main-tab-content-3" class="w-full h-full hidden bg-slate-50/50 overflow-y-auto p-4 sm:p-6">
-                <div class="max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-6 flex flex-col space-y-4">
+            <div id="main-tab-content-3" class="w-full h-full hidden bg-slate-50/50 overflow-y-auto p-2 sm:p-6">
+                <div class="w-full max-w-5xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xs p-3 sm:p-6 flex flex-col space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                         <div class="flex items-center space-x-3">
                             <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 shrink-0">
@@ -379,8 +365,8 @@
                     </div>
 
                     <!-- PDF埋め込みコンテナ -->
-                    <div id="embed-pdf-panel" class="w-full h-[65vh] min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
-                        <iframe id="pdf-embed-frame" src="" title="趣旨説明 PDF" class="w-full h-full hidden border-0"></iframe>
+                    <div id="embed-pdf-panel" class="w-full max-w-full h-[58vh] min-h-[320px] sm:h-[65vh] sm:min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
+                        <iframe id="pdf-embed-frame" src="" title="趣旨説明 PDF" class="w-full max-w-full h-full hidden border-0 block"></iframe>
                         <div id="pdf-embed-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 space-y-2">
                             <i class="fa-regular fa-file-pdf text-3xl text-slate-300"></i>
                             <p class="font-bold text-slate-700">PDF埋め込み土台</p>
@@ -391,8 +377,8 @@
                     </div>
 
                     <!-- PPT埋め込みコンテナ -->
-                    <div id="embed-ppt-panel" class="hidden w-full h-[65vh] min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
-                        <iframe id="ppt-embed-frame" src="" title="趣旨説明 PPT" class="w-full h-full hidden border-0"></iframe>
+                    <div id="embed-ppt-panel" class="hidden w-full max-w-full h-[58vh] min-h-[320px] sm:h-[65vh] sm:min-h-[420px] rounded-xl border border-slate-200 bg-slate-50 overflow-hidden relative">
+                        <iframe id="ppt-embed-frame" src="" title="趣旨説明 PPT" class="w-full max-w-full h-full hidden border-0 block"></iframe>
                         <div id="ppt-embed-placeholder" class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-xs text-slate-500 space-y-3">
                             <i class="fa-regular fa-file-powerpoint text-3xl text-slate-300"></i>
                             <p class="font-bold text-slate-700">PPT / PPTX 埋め込み土台</p>
@@ -661,6 +647,7 @@
         let activeEmbedFormat = 'pdf';
         let isHeatmapActive = false;
         let uploadedFileUrl = null;
+        let currentViewMode = 'auto';
 
         // 趣旨説明PDF
         const EMBED_FILES = {
@@ -1024,7 +1011,181 @@
                 lat: 34.6825,
                 lng: 135.1867,
                 isOwn: false
-            }
+            },
+            // --- 各災害種別を概ね同数程度に揃える追加デモ投稿＆関テレYouTube動画 ---
+            {
+                id: 52, type: 'media', date: '2026-01-17', year: '2026', location: '神戸市中央区 東遊園地', title: '【LIVE】阪神・淡路大震災から31年 震災特番「この瞬間に祈る」',
+                disasterType: '地震', quakeName: '阪神・淡路大震災', mediaName: 'カンテレNEWS',
+                content: '阪神・淡路大震災から31年を迎えた追悼の集いの様子を神戸・東遊園地から中継でお伝えします。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=rzlrcEywy44', replies: [], likes: 22, liked: false, lat: 34.6894, lng: 135.1958, isOwn: false
+            },
+            {
+                id: 53, type: 'media', date: '2025-01-12', year: '2025', location: '兵庫県神戸市', title: '阪神・淡路大震災から30年 関連番組・アーカイブ配信',
+                disasterType: '地震', quakeName: '阪神・淡路大震災', mediaName: '関西テレビ',
+                content: '阪神・淡路大震災から30年となるのを機に、これまでの関連番組や記録映像が配信されました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Kbr5wSPI5fk', replies: [], likes: 19, liked: false, lat: 34.6901, lng: 135.1955, isOwn: false
+            },
+            // 洪水（既存1件 + 追加5件 = 6件）
+            {
+                id: 54, type: 'user', date: '2021-08-14', year: '2020', location: '京都府宇治市', title: '宇治川周辺の水位上昇と避難確認', disasterType: '洪水', quakeName: '',
+                content: '大雨で川の水位が上がり、スマートフォンで避難所と浸水想定区域を再確認しました。', feeling: 'indigo', replies: [], likes: 6, liked: false, lat: 34.8890, lng: 135.8000, isOwn: false
+            },
+            {
+                id: 55, type: 'user', date: '2022-09-19', year: '2020', location: '静岡県袋井市', title: '太田川流域の浸水警戒と早めの移動', disasterType: '洪水', quakeName: '',
+                content: '雨脚が強まる前に高台にある親戚宅へ避難しました。早めの行動が安心につながりました。', feeling: 'amber', replies: [], likes: 8, liked: false, lat: 34.7480, lng: 137.9260, isOwn: false
+            },
+            {
+                id: 56, type: 'media', date: '2023-06-03', year: '2020', location: '愛知県豊橋市', title: '線状降水帯による河川増水と冠水注意', disasterType: '洪水', quakeName: '', mediaName: '東海ニュース',
+                content: '短時間の強い雨により中小河川の水位が急上昇し、低地での浸水や道路冠水への警戒が呼びかけられました。',
+                replies: [], likes: 9, liked: false, lat: 34.7692, lng: 137.3915, isOwn: false
+            },
+            {
+                id: 57, type: 'user', date: '2024-08-29', year: '2026', location: '兵庫県尼崎市', title: '低地エリアでの排水ポンプと防災意識', disasterType: '洪水', quakeName: '',
+                content: '海抜ゼロメートル地帯の近くに住んでいるため、大雨時の水はけや避難経路を家族で話し合っています。', feeling: 'rose', replies: [], likes: 7, liked: false, lat: 34.7160, lng: 135.4200, isOwn: false
+            },
+            {
+                id: 58, type: 'media', date: '2026-09-23', year: '2026', location: '千葉県印旛沼周辺', title: '台風25号が残した爪痕 印旛沼決壊と浸水被害', disasterType: '洪水', quakeName: '', mediaName: 'カンテレNEWS',
+                content: '浸水した住宅街や漁業場での被害状況と水位上昇への警戒について報じられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Sxtw8zDTctU', replies: [], likes: 16, liked: false, lat: 35.7800, lng: 140.2300, isOwn: false
+            },
+            // 津波（既存4件 + 追加2件 = 6件）
+            {
+                id: 59, type: 'media', date: '2024-02-06', year: '2026', location: '石川県能登半島沿岸', title: '東日本大震災の支援への恩返し 津波被災地の思い', disasterType: '津波', quakeName: '東日本大震災', mediaName: 'カンテレNEWS',
+                content: '過去の津波災害の経験と支援のつながりを踏まえ、能登半島地震の被災地へ寄せられた支援の取り組みが伝えられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=EBrPThPfqzs', replies: [], likes: 21, liked: false, lat: 37.3500, lng: 137.0500, isOwn: false
+            },
+            {
+                id: 60, type: 'user', date: '2025-03-11', year: '2025', location: '和歌山県串本町', title: '津波避難経路の看板と高台への道', disasterType: '津波', quakeName: '',
+                content: '海岸から高台へ続く坂道を実際に歩いてみました。夜間や雨天でも迷わず進めるか確認しておくことが大切だと感じました。', feeling: 'amber', replies: [], likes: 10, liked: false, lat: 33.4710, lng: 135.7800, isOwn: false
+            },
+            // 高潮（新規6件）
+            {
+                id: 61, type: 'media', date: '2018-09-04', year: '2020', location: '大阪府大阪市此花区', title: '台風21号に伴う大阪湾の高潮被害', disasterType: '高潮', quakeName: '', mediaName: '関西ニュース',
+                content: '強い風と潮位の上昇が重なり、臨海部や港湾施設で浸水被害が発生しました。', replies: [], likes: 14, liked: false, lat: 34.6750, lng: 135.4200, isOwn: false
+            },
+            {
+                id: 62, type: 'user', date: '2018-09-05', year: '2020', location: '兵庫県西宮市', title: '高潮警報時の臨海部での緊張感', disasterType: '高潮', quakeName: '',
+                content: '潮位が普段と違う水位まで上がっているのを見て、暴風と高潮が重なる恐ろしさを実感しました。', feeling: 'indigo', replies: [], likes: 8, liked: false, lat: 34.7200, lng: 135.3400, isOwn: false
+            },
+            {
+                id: 63, type: 'user', date: '2020-09-06', year: '2020', location: '熊本県宇土市', title: '台風接近と満潮時刻の重なりへの備え', disasterType: '高潮', quakeName: '',
+                content: '有明海沿岸では満潮と台風の接近が重なると潮位が高くなるため、早めに避難情報を確認しました。', feeling: 'sky', replies: [], likes: 6, liked: false, lat: 32.6850, lng: 130.6580, isOwn: false
+            },
+            {
+                id: 64, type: 'media', date: '2022-09-18', year: '2020', location: '鹿児島県鹿児島市', title: '台風接近に伴う沿岸部の高潮警戒', disasterType: '高潮', quakeName: '', mediaName: '南九州テレビ',
+                content: '海岸沿いの道路や低地での高潮浸水リスクに対し、自治体から注意喚起が出されました。', replies: [], likes: 7, liked: false, lat: 31.5966, lng: 130.5571, isOwn: false
+            },
+            {
+                id: 65, type: 'user', date: '2024-08-28', year: '2026', location: '大阪府泉佐野市', title: '海沿い地域の防災マップを確認', disasterType: '高潮', quakeName: '',
+                content: '高潮浸水想定区域のハザードマップを見直し、垂直避難ができる建物やルートを整理しました。', feeling: 'rose', replies: [], likes: 5, liked: false, lat: 34.4080, lng: 135.3180, isOwn: false
+            },
+            {
+                id: 66, type: 'user', date: '2026-08-20', year: '2026', location: '兵庫県神戸市東灘区', title: '防潮扉の点検と海辺の防災意識', disasterType: '高潮', quakeName: '',
+                content: '埋立地や臨海部で暮らす一員として、台風シーズンの潮位情報や防災訓練に関心を持ち続けています。', feeling: 'amber', replies: [], likes: 6, liked: false, lat: 34.7150, lng: 135.2700, isOwn: false
+            },
+            // 土砂災害（既存2件 + 追加4件 = 6件）
+            {
+                id: 67, type: 'media', date: '2026-09-23', year: '2026', location: '千葉県・神奈川県', title: '【台風25号】土砂崩れの不明者捜索続く 千葉と神奈川あわせて9人',
+                disasterType: '土砂災害', quakeName: '', mediaName: 'カンテレNEWS',
+                content: '記録的な大雨による土砂崩れの被害と行方不明者の捜索状況について報じられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Sxtw8zDTctU', replies: [], likes: 18, liked: false, lat: 35.3300, lng: 139.2000, isOwn: false
+            },
+            {
+                id: 68, type: 'user', date: '2021-07-03', year: '2020', location: '静岡県熱海市', title: '大雨による土砂災害の記憶と警戒', disasterType: '土砂災害', quakeName: '',
+                content: '長雨や集中豪雨の後は地盤が緩みやすくなるため、斜面付近の雨量情報に注意を払うようになりました。', feeling: 'sky', replies: [], likes: 11, liked: false, lat: 35.1030, lng: 139.0770, isOwn: false
+            },
+            {
+                id: 69, type: 'media', date: '2023-07-10', year: '2020', location: '福岡県朝倉市', title: '山間部の土砂災害警戒区域と砂防設備', disasterType: '土砂災害', quakeName: '', mediaName: '九州中継',
+                content: '過去の豪雨災害の教訓をもとに整備された砂防堰堤や避難体制の取り組みが紹介されました。', replies: [], likes: 9, liked: false, lat: 33.4130, lng: 130.6630, isOwn: false
+            },
+            {
+                id: 70, type: 'user', date: '2025-07-06', year: '2025', location: '京都府宇治田原町', title: '茶畑と山間部の斜面の安全確認', disasterType: '土砂災害', quakeName: '',
+                content: '大雨の予報が出た際は、崖や斜面の近くを避け、早めに安全な場所へ移動するよう心がけています。', feeling: 'amber', replies: [], likes: 7, liked: false, lat: 34.8850, lng: 135.9150, isOwn: false
+            },
+            // 台風（既存2件 + 追加4件 = 6件）
+            {
+                id: 71, type: 'media', date: '2026-09-22', year: '2026', location: '神奈川県・千葉県', title: '【台風25号】記録的豪雨で大規模冠水･土砂災害など甚大な被害',
+                disasterType: '台風', quakeName: '', mediaName: 'カンテレNEWS',
+                content: '台風25号に伴う記録的な豪雨による大規模な冠水や被害状況が伝えられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=_8ncxvkskp8', replies: [], likes: 17, liked: false, lat: 35.4478, lng: 139.6425, isOwn: false
+            },
+            {
+                id: 72, type: 'user', date: '2024-08-30', year: '2026', location: '大阪府吹田市', title: '大型台風接近前の備蓄と停電対策', disasterType: '台風', quakeName: '',
+                content: 'モバイルバッテリーの充電や懐中電灯・飲料水の確認を済ませました。暴風雨に備えて落ち着いて過ごします。', feeling: 'amber', replies: [], likes: 8, liked: false, lat: 34.7610, lng: 135.5160, isOwn: false
+            },
+            {
+                id: 73, type: 'media', date: '2023-08-15', year: '2020', location: '和歌山県田辺市', title: '台風接近に伴う暴風と交通への影響', disasterType: '台風', quakeName: '', mediaName: '関西ニュース',
+                content: '紀伊半島付近への台風接近に伴い、強風や大雨への警戒と鉄道・道路の運行状況が報じられました。', replies: [], likes: 9, liked: false, lat: 33.7320, lng: 135.3750, isOwn: false
+            },
+            {
+                id: 74, type: 'user', date: '2025-09-05', year: '2025', location: '兵庫県明石市', title: '台風一過の空と街の点検', disasterType: '台風', quakeName: '',
+                content: '夜通し吹いた強い風が収まり、朝になってベランダや近隣の被害がないか確認しました。', feeling: 'rose', replies: [], likes: 6, liked: false, lat: 34.6430, lng: 134.9970, isOwn: false
+            },
+            // 火災（既存1件 + 追加5件 = 6件）
+            {
+                id: 75, type: 'media', date: '2025-02-15', year: '2025', location: '兵庫県神戸市兵庫区', title: '地震発生時の市街地火災と延焼防止の記録', disasterType: '火災', quakeName: '阪神・淡路大震災', mediaName: '関西テレビ',
+                content: '震災時に発生した火災の教訓と、初期消火や通電火災を防ぐための備えについて振り返ります。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=LmLGMopQQWs', replies: [], likes: 13, liked: false, lat: 34.6780, lng: 135.1680, isOwn: false
+            },
+            {
+                id: 76, type: 'user', date: '2024-01-05', year: '2026', location: '石川県輪島市', title: '地震後の火災被害を見て胸が痛んだ日', disasterType: '火災', quakeName: '能登半島地震',
+                content: '木造密集地域や商店街で広がる火災の恐ろしさを改めて知り、消火器や感震ブレーカーの大切さを考えました。', feeling: 'sky', replies: [], likes: 15, liked: false, lat: 37.3900, lng: 136.9000, isOwn: false
+            },
+            {
+                id: 77, type: 'user', date: '2025-11-09', year: '2025', location: '京都府八幡市', title: '秋の火災予防運動と自宅の火元確認', disasterType: '火災', quakeName: '',
+                content: '空気が乾燥する季節に入り、住宅用火災警報器の作動確認とコンロ周りの整理を行いました。', feeling: 'rose', replies: [], likes: 5, liked: false, lat: 34.8750, lng: 135.7060, isOwn: false
+            },
+            {
+                id: 78, type: 'media', date: '2026-01-17', year: '2026', location: '兵庫県神戸市長田区', title: '震災火災の教訓と地域防災訓練', disasterType: '火災', quakeName: '阪神・淡路大震災', mediaName: 'カンテレNEWS',
+                content: '過去の震災火災から学んだ延焼防止と地域の初期消火活動の取り組みが伝えられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=bS3ff6xhpdc', replies: [], likes: 14, liked: false, lat: 34.6550, lng: 135.1450, isOwn: false
+            },
+            {
+                id: 79, type: 'user', date: '2026-03-08', year: '2026', location: '大阪府豊中市', title: '感震ブレーカーの設置を検討', disasterType: '火災', quakeName: '',
+                content: '留守中や避難時に電気機器から出火するのを防ぐため、感震ブレーカーの導入について調べました。', feeling: 'amber', replies: [], likes: 7, liked: false, lat: 34.7810, lng: 135.4690, isOwn: false
+            },
+            // 液状化（既存1件 + 追加5件 = 6件）
+            {
+                id: 80, type: 'media', date: '2025-01-17', year: '2025', location: '兵庫県神戸市中央区 港島・臨海部', title: '臨海部の液状化現象と復旧の記録', disasterType: '液状化', quakeName: '阪神・淡路大震災', mediaName: '関西テレビ',
+                content: '強い揺れによって埋立地や臨海部で発生した液状化現象と、その後の地盤・港湾復旧の歩みを記録しています。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Kbr5wSPI5fk', replies: [], likes: 12, liked: false, lat: 34.6750, lng: 135.2050, isOwn: false
+            },
+            {
+                id: 81, type: 'user', date: '2011-04-10', year: '2010', location: '千葉県浦安市', title: '液状化による道路の段差と噴砂', disasterType: '液状化', quakeName: '東日本大震災',
+                content: '歩道や道路に段差ができ、砂が噴き出した光景に驚きました。インフラ復旧の大変さを痛感しました。', feeling: 'indigo', replies: [], likes: 13, liked: false, lat: 35.6540, lng: 139.9020, isOwn: false
+            },
+            {
+                id: 82, type: 'user', date: '2024-02-18', year: '2026', location: '石川県内灘町', title: '砂丘地帯での液状化被害と復興への歩み', disasterType: '液状化', quakeName: '能登半島地震',
+                content: '住宅の傾きや上下水道の復旧など、目に見えにくい地盤の影響と向き合う日々が続いています。', feeling: 'sky', replies: [], likes: 11, liked: false, lat: 36.6660, lng: 136.6470, isOwn: false
+            },
+            {
+                id: 83, type: 'media', date: '2024-03-15', year: '2026', location: '富山県射水市', title: '液状化対策と下水道・道路の復旧状況', disasterType: '液状化', quakeName: '能登半島地震', mediaName: '北陸中継',
+                content: '液状化被害を受けた地域での道路補修や生活インフラの復旧工事の進捗が伝えられました。', replies: [], likes: 8, liked: false, lat: 36.7580, lng: 137.0980, isOwn: false
+            },
+            {
+                id: 84, type: 'user', date: '2026-05-20', year: '2026', location: '兵庫県芦屋市 南芦屋浜', title: '埋立地の液状化ハザードマップを確認', disasterType: '液状化', quakeName: '',
+                content: '自分の住んでいる周辺の地盤や液状化の可能性をハザードマップで確かめ、備えを見直しました。', feeling: 'rose', replies: [], likes: 6, liked: false, lat: 34.7120, lng: 135.3150, isOwn: false
+            },
+            // 豪雨（既存2件 + 追加4件 = 6件）
+            {
+                id: 85, type: 'media', date: '2026-09-22', year: '2026', location: '千葉県・神奈川県', title: '【台風25号】記録的豪雨で大規模冠水･土砂災害など甚大な被害',
+                disasterType: '豪雨', quakeName: '', mediaName: 'カンテレNEWS',
+                content: '記録的な豪雨による道路冠水や河川増水、土砂災害などの被害状況が報じられました。',
+                youtubeUrl: 'https://www.youtube.com/watch?v=_8ncxvkskp8', replies: [], likes: 16, liked: false, lat: 35.5000, lng: 139.8000, isOwn: false
+            },
+            {
+                id: 86, type: 'user', date: '2018-07-06', year: '2020', location: '岡山県倉敷市真備町', title: '西日本豪雨の記録と防災への思い', disasterType: '豪雨', quakeName: '',
+                content: '降り続く雨の怖さと、早めの避難判断の重要性を深く刻んだ豪雨災害でした。', feeling: 'sky', replies: [], likes: 18, liked: false, lat: 34.6150, lng: 133.6650, isOwn: false
+            },
+            {
+                id: 87, type: 'media', date: '2024-07-26', year: '2026', location: '山形県酒田市', title: '記録的短時間大雨情報と河川警戒', disasterType: '豪雨', quakeName: '', mediaName: '東北ニュース',
+                content: '短時間に猛烈な雨が降った地域での冠水や避難指示・警戒レベルに関する情報が伝えられました。', replies: [], likes: 9, liked: false, lat: 38.9140, lng: 139.8360, isOwn: false
+            },
+            {
+                id: 88, type: 'user', date: '2026-06-18', year: '2026', location: '大阪府高槻市', title: 'ゲリラ豪雨時のアンダーパス回避', disasterType: '豪雨', quakeName: '',
+                content: '急に視界が悪くなるほどの強い雨の際は、無理に車や自転車で低い道路を通らないよう気をつけています。', feeling: 'amber', replies: [], likes: 7, liked: false, lat: 34.8460, lng: 135.6170, isOwn: false
+            },
+            // その他（既存6件 + 追加0件 = 6件：id 28, 32, 38, 44, 48, 50）
         ];
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1032,12 +1193,54 @@
             refreshTagFilterOptions();
             initLeafletMap();
             renderTimeline();
+            initMobileScrollExpand();
             renderReaderHistoryList();
             initEmbedTab();
         });
 
+        // スマホ版の時、スクロールすると投稿エリアが伸びる処理
+        function initMobileScrollExpand() {
+            const tab1 = document.getElementById('main-tab-content-1');
+            const timelineContainer = document.getElementById('timeline-container');
+            const mapPanel = document.getElementById('map-panel');
+            const timelinePanel = document.getElementById('timeline-panel');
+
+            const applyScrollGrowth = (scrollAmount) => {
+                const isMobileLayout = currentViewMode === 'sp' || (currentViewMode === 'auto' && window.innerWidth < 768);
+                if (!isMobileLayout || !mapPanel || !timelinePanel) {
+                    if (mapPanel) {
+                        mapPanel.style.height = '';
+                        mapPanel.style.minHeight = '';
+                    }
+                    return;
+                }
+                const clamped = Math.max(0, Math.min(260, scrollAmount));
+                const nextMapHeight = Math.max(110, Math.round(window.innerHeight * 0.42 - clamped * 0.85));
+                mapPanel.style.height = `${nextMapHeight}px`;
+                mapPanel.style.minHeight = `${nextMapHeight}px`;
+                timelinePanel.style.minHeight = `${Math.max(window.innerHeight - nextMapHeight, Math.round(window.innerHeight * 0.72))}px`;
+                if (map) map.invalidateSize();
+            };
+
+            if (tab1) {
+                tab1.addEventListener('scroll', () => {
+                    applyScrollGrowth(tab1.scrollTop);
+                }, { passive: true });
+            }
+            if (timelineContainer) {
+                timelineContainer.addEventListener('scroll', () => {
+                    const parentScroll = tab1 ? tab1.scrollTop : 0;
+                    applyScrollGrowth(parentScroll + timelineContainer.scrollTop * 0.6);
+                }, { passive: true });
+            }
+            window.addEventListener('resize', () => {
+                applyScrollGrowth(tab1 ? tab1.scrollTop : 0);
+            });
+        }
+
         // スマホ/PC表示モード切り替え処理（新機能）
         function setViewMode(mode) {
+            currentViewMode = mode;
             const viewport = document.getElementById('app-viewport');
             const mapPanel = document.getElementById('map-panel');
             const timelinePanel = document.getElementById('timeline-panel');
@@ -1057,9 +1260,9 @@
                 
                 // タブ1のレイアウト強制スマホ化
                 const content1 = document.getElementById('main-tab-content-1');
-                content1.className = "w-full h-full flex flex-col transition-transform duration-500 ease-in-out";
-                mapPanel.className = "w-full h-1/2 relative border-b border-slate-100";
-                timelinePanel.className = "w-full h-1/2 flex flex-col bg-slate-50/50";
+                content1.className = "w-full h-full flex flex-col overflow-y-auto transition-transform duration-500 ease-in-out";
+                mapPanel.className = "w-full h-[42vh] min-h-[220px] relative border-b border-slate-100 shrink-0 transition-all duration-200";
+                timelinePanel.className = "w-full min-h-[68vh] flex-1 flex flex-col bg-slate-50/50 transition-all duration-200";
 
                 // タブ2のレイアウト強制スマホ化
                 const content2 = document.getElementById('main-tab-content-2');
@@ -1071,9 +1274,12 @@
                 
                 // タブ1のレイアウト強制PC化
                 const content1 = document.getElementById('main-tab-content-1');
-                content1.className = "w-full h-full flex flex-row transition-transform duration-500 ease-in-out";
+                content1.className = "w-full h-full flex flex-row overflow-hidden transition-transform duration-500 ease-in-out";
                 mapPanel.className = "w-7/12 h-full relative border-r border-slate-100";
+                mapPanel.style.height = '';
+                mapPanel.style.minHeight = '';
                 timelinePanel.className = "w-5/12 h-full flex flex-col bg-slate-50/50";
+                timelinePanel.style.minHeight = '';
 
                 // タブ2のレイアウト強制PC化
                 const content2 = document.getElementById('main-tab-content-2');
@@ -1084,9 +1290,12 @@
                 viewport.className = "flex-1 w-full flex relative overflow-hidden transition-all duration-300";
                 
                 const content1 = document.getElementById('main-tab-content-1');
-                content1.className = "w-full h-full flex flex-col md:flex-row transition-transform duration-500 ease-in-out";
-                mapPanel.className = "w-full md:w-7/12 h-1/2 md:h-full relative border-b md:border-b-0 md:border-r border-slate-100";
-                timelinePanel.className = "w-full md:w-5/12 h-1/2 md:h-full flex flex-col bg-slate-50/50";
+                content1.className = "w-full h-full flex flex-col md:flex-row overflow-y-auto md:overflow-hidden transition-transform duration-500 ease-in-out";
+                mapPanel.className = "w-full md:w-7/12 h-[42vh] min-h-[220px] md:h-full relative border-b md:border-b-0 md:border-r border-slate-100 shrink-0 md:shrink transition-all duration-200";
+                mapPanel.style.height = '';
+                mapPanel.style.minHeight = '';
+                timelinePanel.className = "w-full md:w-5/12 min-h-[68vh] md:min-h-0 flex-1 md:h-full flex flex-col bg-slate-50/50 transition-all duration-200";
+                timelinePanel.style.minHeight = '';
 
                 const content2 = document.getElementById('main-tab-content-2');
                 content2.className = "w-full h-full hidden bg-slate-50/50 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden";
@@ -1126,7 +1335,8 @@
             const pdfFrame = document.getElementById('pdf-embed-frame');
             const pdfPlaceholder = document.getElementById('pdf-embed-placeholder');
             if (EMBED_FILES.pdfUrl && pdfFrame && pdfPlaceholder) {
-                pdfFrame.src = EMBED_FILES.pdfUrl;
+                const isMobile = currentViewMode === 'sp' || (currentViewMode === 'auto' && window.innerWidth < 768);
+                pdfFrame.src = isMobile ? `${EMBED_FILES.pdfUrl}#view=FitH` : EMBED_FILES.pdfUrl;
                 pdfFrame.classList.remove('hidden');
                 pdfPlaceholder.classList.add('hidden');
             }
@@ -1704,7 +1914,7 @@
             filtered.forEach(post => {
                 let typeBadge = '';
                 if (post.type === 'media') {
-                    typeBadge = `<span class="px-2 py-0.5 bg-slate-700 text-white rounded text-[9px] font-bold">■ 報道記録</span>`;
+                    typeBadge = `<span class="px-2 py-0.5 bg-slate-700 text-white rounded text-[9px] font-bold">■ 報道記録${post.mediaName ? ` [${escapeHtml(post.mediaName)}]` : ''}</span>`;
                 } else {
                     const fOpt = feelingOptions.find(o => o.value === post.feeling) || feelingOptions[0];
                     typeBadge = `<span class="px-2 py-0.5 ${fOpt.bg} ${fOpt.color} rounded text-[9px] font-bold">● ${fOpt.label}</span>`;
@@ -1758,9 +1968,9 @@
 
                 card.innerHTML = `
                     <div class="flex justify-between items-start gap-2 mb-2">
-                        <div class="flex items-center space-x-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             ${typeBadge}
-                            <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(post.year)}年 / ${escapeHtml(post.location)}</span>
+                            <span class="text-[10px] text-slate-400 font-medium">${escapeHtml(post.date || post.year)} / ${escapeHtml(post.location)}</span>
                         </div>
                         ${ownActionsHtml}
                     </div>
