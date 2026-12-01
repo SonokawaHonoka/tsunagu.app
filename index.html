@@ -1350,18 +1350,31 @@
         let filterEndYear = 2026;
 
         function filterTimeline(type) {
-            currentFilter = type;
+            if (type === 'records' && currentFilter === 'records') {
+                currentFilter = 'all';
+            } else {
+                currentFilter = type;
+            }
+        
             const allBtn = document.getElementById('subtab-all');
             const recBtn = document.getElementById('subtab-records');
             const yearBtn = document.getElementById('subtab-years');
-
-            if(allBtn) allBtn.className = type === 'all' ? 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 text-white text-[11px] sm:text-xs rounded-lg font-medium transition-all' : 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all';
-            if(recBtn) recBtn.className = type === 'records' ? 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 text-white text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1' : 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1';
-            
-            if (type !== 'years' && yearBtn) {
+        
+            if (allBtn) {
+                allBtn.className = currentFilter === 'all'
+                    ? 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 text-white text-[11px] sm:text-xs rounded-lg font-medium transition-all'
+                    : 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all';
+            }
+            if (recBtn) {
+                recBtn.className = currentFilter === 'records'
+                    ? 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-800 text-white text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1'
+                    : 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1';
+            }
+        
+            if (currentFilter !== 'years' && yearBtn) {
                 yearBtn.className = 'px-2.5 py-1 sm:px-3 sm:py-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200 text-[11px] sm:text-xs rounded-lg font-medium transition-all flex items-center space-x-1';
                 const label = document.getElementById('year-filter-label');
-                if(label) label.innerText = '指定年';
+                if (label) label.innerText = '指定年';
             }
             renderTimeline();
             updateMapMarkers();
