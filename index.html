@@ -1236,7 +1236,7 @@
                 const nextMapHeight = Math.max(110, Math.round(window.innerHeight * 0.42 - clamped * 0.85));
                 mapPanel.style.height = `${nextMapHeight}px`;
                 mapPanel.style.minHeight = `${nextMapHeight}px`;
-                timelinePanel.style.minHeight = `${Math.max(window.innerHeight - nextMapHeight, Math.round(window.innerHeight * 0.72))}px`;
+                timelinePanel.style.minHeight = `${Math.max(window.innerHeight - nextMapHeight, Math.round(window.innerHeight * 0.72)) + clamped * 1.5}px`;
                 if (map) map.invalidateSize();
             };
 
@@ -2076,7 +2076,24 @@
             const post = posts.find(p => p.id == id);
             if (!post || !map) return;
 
+            const isMobileLayout = currentViewMode === 'sp' || (currentViewMode === 'auto' && window.innerWidth < 768);
+            if (isMobileLayout) {
+                const tab1 = document.getElementById('main-tab-content-1');
+                const timelineContainer = document.getElementById('timeline-container');
+                const mapPanel = document.getElementById('map-panel');
+                const timelinePanel = document.getElementById('timeline-panel');
+
+                if (tab1) tab1.scrollTop = 0;
+                if (timelineContainer) timelineContainer.scrollTop = 0;
+                if (mapPanel) {
+                    mapPanel.style.height = '42vh';
+                    mapPanel.style.minHeight = '220px';
+                }
+                if (timelinePanel) timelinePanel.style.minHeight = '68vh';
+            }
+
             map.setView([post.lat, post.lng], 16);
+            setTimeout(() => map.invalidateSize(), 250);
         }
 
         function openReplyModal(id) {
