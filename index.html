@@ -45,10 +45,10 @@
         }
         .circle-img {
   width: 200px;
-  height: 200px; /* width と同じ値にする */
-  border-radius: 50%; /* 円形にする */
-  object-fit: cover; /* 縦横比を維持して枠いっぱいに表示 */
-  object-position: center; /* 切り抜く中心位置（人物なら top など） */
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
 }
     </style>
 </head>
@@ -66,12 +66,9 @@
                 <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
                     <p class="leading-relaxed tracking-wide">
                         あの日の記憶，
-                        あの日の想い
-                    </p>
-                </div>
-                <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        報道が残した事実の記録<br>
+                        あの日の想い<br>
+        
+                        報道が残した事実の記録
                     </p>
                 </div>
                 
@@ -82,13 +79,17 @@
                     </p>
                 </div>
                     <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
-                <div class="transition-all duration-700 transform opacity-80 hover:opacity-100">
-                    <p class="leading-relaxed tracking-wide">
-                        本アーカイブはデモ版です。<br>
-                        読書材生成の際、「現在位置から作成」
-                        を<br>選択すると
-                        位置情報を使用します。
-                    </p>
+                <div class="transition-all duration-700 transform opacity-90 hover:opacity-100
+                            bg-amber-50 border-l-4 border-amber-500 rounded-r-lg
+                            px-5 py-4 shadow-sm">
+                
+                  <p class="leading-relaxed tracking-wide text-amber-900 font-medium">
+                    ⚠️ 本アーカイブはデモ版です。<br>
+                    ⚠️ 読書材生成の際、「現在位置から作成」を<br>
+                    選択すると位置情報を使用します。<br>
+                    ⚠️ 投稿内容はYouTube動画を除き架空です。
+                  </p>
+                
                 </div>
                 
                     <div class="w-8 h-[1px] bg-amber-400 my-2 mx-auto"></div>
