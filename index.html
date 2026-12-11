@@ -50,6 +50,23 @@
   object-fit: cover;
   object-position: center;
 }
+        #embed-pdf-panel,
+        #pdf-embed-frame {
+            width: 100%;
+            max-width: 100%;
+        }
+        @media (max-width: 767px) {
+            #embed-pdf-panel {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            #pdf-embed-frame {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body class="overflow-hidden h-screen w-screen relative">
@@ -1924,6 +1941,9 @@
                     <div class="border-t border-slate-100 pt-3 space-y-2">
                         <h4 class="text-xs font-bold text-slate-700">繋がれた記憶 (${p.replies ? p.replies.length : 0})</h4>
                         ${repliesHtml || '<p class="text-[11px] text-slate-400 italic">まだ返信はありません</p>'}
+                        <button type="button" onclick="openReplyModal('${p.id}')" class="w-full mt-2 py-2 bg-slate-800 text-white rounded-lg text-xs font-medium hover:bg-slate-700 transition-colors">
+                            <i class="fa-regular fa-comment mr-1"></i> この投稿に返信する
+                        </button>
                     </div>
                 </div>
             `;
@@ -2540,6 +2560,7 @@
                     disasterTypeFilter,
                     quakeNameFilter,
                     sourceType: 'article',
+                    targetPostId: matchedPosts[0]?.id ?? null,
                     content: article.content
                 };
                 readerHistory.unshift(newHistoryItem);
@@ -2569,9 +2590,9 @@
                     </div>
                     <h3 class="text-sm font-bold text-slate-800 mb-2">${escapeHtml(item.title || '読書材')}</h3>
                     ${item.content || ''}
-                    <button onclick="finishReadingAndGoToPost()" class="w-full mt-6 py-3 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow-md flex items-center justify-center space-x-2 border border-slate-700 cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square"></i>
-                        <span>読了：この記事をもとに記憶や想いをつなぐ（①へ）</span>
+                    <button onclick="finishReadingAndGoToReply(${item.targetPostId ?? 'null'})" ${item.targetPostId == null ? 'disabled' : ''} class="w-full mt-6 py-3 bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-800 hover:to-slate-900 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-bold text-xs transition-all shadow-md flex items-center justify-center space-x-2 border border-slate-700 cursor-pointer">
+                        <i class="fa-regular fa-comment"></i>
+                        <span>${item.targetPostId == null ? '関連する投稿がありません' : '読了：この記事に関連する投稿へ返信する'}</span>
                     </button>
                 </div>
             `;
@@ -2600,9 +2621,15 @@
             });
         }
 
-        function finishReadingAndGoToPost() {
+        function finishReadingAndGoToReply(postId) {
+            if (postId == null) return;
+            const targetPost = posts.find(post => post.id == postId);
+            if (!targetPost) {
+                alert('返信先の投稿が見つかりません。');
+                return;
+            }
             switchMainTab(1);
-            openPostModal();
+            openReplyModal(postId);
         }
 
         window.switchMainTab = switchMainTab;
